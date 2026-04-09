@@ -1,0 +1,82 @@
+================================================================================
+                    BANK ACCOUNT MANAGER - HINTS
+================================================================================
+
+SEGMENT 1: Class member variables
+================================================================================
+Add inside the private section of BankAccount class:
+    double interestRate;
+    vector<string> transactionHistory;
+
+In constructor, after balance initialization:
+    interestRate = 0.02;  // 2% interest rate
+    // transactionHistory already empty by default
+
+SEGMENT 2: deposit() method
+================================================================================
+void deposit(double amount) {
+    if (amount > 0) {
+        balance += amount;
+        transactionHistory.push_back("Deposited: $" + to_string(amount));
+        cout << "Deposited $" << amount << endl;
+    } else {
+        cout << "Invalid amount!" << endl;
+    }
+}
+
+SEGMENT 3: withdraw() method
+================================================================================
+bool withdraw(double amount) {
+    if (amount > 0 && amount <= balance) {
+        balance -= amount;
+        transactionHistory.push_back("Withdrew: $" + to_string(amount));
+        cout << "Withdrew $" << amount << endl;
+        return true;
+    } else {
+        cout << "Insufficient funds or invalid amount!" << endl;
+        return false;
+    }
+}
+
+SEGMENT 4: applyInterest() method
+================================================================================
+void applyInterest() {
+    double interest = balance * interestRate;
+    balance += interest;
+    transactionHistory.push_back("Interest added: $" + to_string(interest));
+    cout << "Interest of $" << interest << " added at " 
+         << (interestRate * 100) << "%" << endl;
+}
+
+SEGMENT 5: transfer() function
+================================================================================
+void transfer(BankAccount& from, BankAccount& to, double amount) {
+    if (from.withdraw(amount)) {
+        to.deposit(amount);
+        cout << "Transfer successful!" << endl;
+    } else {
+        cout << "Transfer failed!" << endl;
+    }
+}
+
+SEGMENT 6: Menu options
+================================================================================
+else if (choice == 3) {
+    string num;
+    double amount;
+    cout << "Account Number: "; cin >> num;
+    cout << "Amount: $"; cin >> amount;
+    for (auto& acc : accounts) {
+        if (acc.getAccountNumber() == num) {  // Add getter method
+            acc.withdraw(amount);
+            break;
+        }
+    }
+}
+// Similar for options 4,5,6,7
+
+================================================================================
+EXTRA HELPER METHODS TO ADD
+================================================================================
+string getAccountNumber() const { return accountNumber; }
+string getAccountHolder() const { return accountHolder; }

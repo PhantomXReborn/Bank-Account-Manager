@@ -1,0 +1,97 @@
+================================================================================
+                    BANK ACCOUNT MANAGER - TUTORIAL
+================================================================================
+
+STEP 1: UNDERSTAND THE CODE (5 minutes)
+================================================================================
+This program simulates a bank with:
+- Multiple accounts stored in a vector
+- Deposit, withdraw, transfer, interest
+- Transaction history tracking
+
+STEP 2: COMPLETE MISSING SEGMENTS (35 minutes)
+================================================================================
+Complete in this order:
+
+[ ] Segment 1: Add member variables (interestRate, transactionHistory)
+[ ] Segment 2: deposit() - Add money to account
+[ ] Segment 3: withdraw() - Remove money with validation
+[ ] Segment 4: applyInterest() - Calculate and add interest
+[ ] Segment 5: transfer() - Move money between accounts
+[ ] Segment 6: Complete the main menu (options 3-7)
+
+STEP 3: TEST EACH FUNCTION (10 minutes)
+================================================================================
+After Segment 2:
+Create account, deposit $100 → Balance should be $100
+
+After Segment 3:
+Withdraw $30 → Balance $70. Try withdraw $100 → Should fail
+
+After Segment 4:
+Apply interest → 2% of $70 = $1.40, new balance $71.40
+
+After Segment 5:
+Create second account, transfer $20 → First: $51.40, Second: $20
+
+STEP 4: EXPECTED OUTPUT EXAMPLE
+================================================================================
+=== BANK ACCOUNT MANAGER ===
+
+1. Create Account
+2. Deposit
+Choice: 1
+Account Number: A123
+Account Holder: John Doe
+Initial Deposit: $100
+Account created!
+
+1. Create Account
+2. Deposit
+Choice: 2
+Account Number: A123
+Amount: $50
+Deposited $50
+
+Choice: 4
+Account Number: A123
+Interest of $3.00 added at 2%
+
+Choice: 6
+Account Number: A123
+
+=== ACCOUNT INFO ===
+Number: A123
+Holder: John Doe
+Balance: $153.00
+Interest Rate: 2.00%
+
+STEP 5: COMMON MISTAKES
+================================================================================
+MISTAKE: Forgetting to use & in transfer parameters
+FIX: Use BankAccount& to modify original accounts
+
+MISTAKE: Not checking if account exists before transaction
+FIX: Loop through accounts and use a flag variable
+
+MISTAKE: Interest calculation uses integer division
+FIX: Use double for all money calculations
+
+STEP 6: EXTENSION CHALLENGES
+================================================================================
+EASY:
+- Add account type (checking/savings) with different interest rates
+- Add minimum balance requirement
+- Add transaction fees
+
+MEDIUM:
+- Implement account number search with map instead of vector
+- Add monthly statement generation to file
+- Add overdraft protection feature
+
+HARD:
+- Add PIN authentication for each account
+- Implement compound interest (daily)
+- Create admin mode to view all accounts
+
+================================================================================
